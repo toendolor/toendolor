@@ -935,7 +935,7 @@ nav{background:var(--vd);display:flex;flex-direction:column;align-items:stretch;
           <div class="upload-section">
             <h4>Subir archivo</h4>
             <div class="upload-row">
-              <div class="form-group"><label>Módulo</label><select id="up-module" onchange="refreshCategorySelect('up-module','up-category')"><option value="dolor">Manejo del Dolor</option></select></div>
+              <div class="form-group"><label>Módulo</label><select id="up-module" onchange="refreshCategorySelect('up-module','up-category')"><option value="dolor">Biblioteca de materiales</option></select></div>
               <div class="form-group"><label>Categoría</label><select id="up-category"><option value="videos">Videos</option><option value="imagenes">Imágenes</option><option value="audios">Audios</option></select></div>
               <div class="form-group"><label>Archivo</label><input type="file" id="up-file" accept="video/*,image/*,audio/*,.pdf"></div>
             </div>
@@ -954,7 +954,7 @@ nav{background:var(--vd);display:flex;flex-direction:column;align-items:stretch;
               <div class="form-group">
                 <label>Módulo</label>
                 <select id="cat-mod-sel" style="width:100%;padding:11px 14px;border:1.5px solid var(--br);border-radius:10px;font-size:15px;font-family:'DM Sans',sans-serif;color:var(--t);outline:none;">
-                  <option value="dolor">Manejo del Dolor</option>
+                  <option value="dolor">Biblioteca de materiales</option>
                 </select>
               </div>
               <div class="form-group">
@@ -978,7 +978,7 @@ nav{background:var(--vd);display:flex;flex-direction:column;align-items:stretch;
             <div style="margin-top:1rem;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
               <span style="font-size:13px;color:var(--ts);font-weight:600;">Ver categorías de:</span>
               <select id="cat-view-mod" onchange="loadCategoriasInline()" style="padding:6px 12px;border:1px solid var(--br);border-radius:10px;font-size:13px;font-family:'DM Sans',sans-serif;color:var(--t);">
-                <option value="dolor">Manejo del Dolor</option>
+                <option value="dolor">Biblioteca de materiales</option>
               </select>
             </div>
             <div class="admin-list" id="categorias-list" style="margin-top:0.75rem;"></div>
@@ -987,7 +987,7 @@ nav{background:var(--vd);display:flex;flex-direction:column;align-items:stretch;
           <div class="upload-section">
             <h4>Archivos subidos</h4>
             <div style="display:flex;gap:8px;margin-bottom:1rem;flex-wrap:wrap;">
-              <select id="view-module-sel" onchange="refreshCategorySelect('view-module-sel','view-cat-sel');loadAdminFiles()"><option value="dolor">Manejo del Dolor</option></select>
+              <select id="view-module-sel" onchange="refreshCategorySelect('view-module-sel','view-cat-sel');loadAdminFiles()"><option value="dolor">Biblioteca de materiales</option></select>
               <select id="view-cat-sel" onchange="loadAdminFiles()"><option value="videos">Videos</option><option value="imagenes">Imágenes</option><option value="audios">Audios</option></select>
             </div>
             <div class="files-admin-grid" id="admin-files-list"><div class="loading-spinner">Cargando...</div></div>
@@ -2274,7 +2274,7 @@ async function loadModulosList() {
   try {
     const snap=await getDocs(collection(db,'modulos_config'));
     const custom=[]; snap.forEach(d=>custom.push(d.data()));
-    const defaults=[{id:'dolor',name:'Manejo del Dolor',icon:'🧘'}];
+    const defaults=[{id:'dolor',name:'Biblioteca de materiales',icon:'🧘'}];
     const all=[...defaults,...custom.filter(c=>c.id!=='espejo'&&c.id!=='dolor')];
     $('modulos-list').innerHTML=all.map(m=>`<div class="admin-item"><span>${m.icon||'📁'} <strong>${m.name}</strong> <span style="font-size:12px;color:var(--ts)">(${m.id})</span></span>${!['espejo','dolor'].includes(m.id)?`<button class="btn-remove" onclick="deleteModulo('${m.id}')">Eliminar</button>`:'<span style="font-size:11px;color:var(--ts)">Predeterminado</span>'}</div>`).join('');
   } catch(e){ $('modulos-list').innerHTML='<p style="color:red;font-size:13px">Error.</p>'; }
